@@ -19,4 +19,4 @@ curl https://v6.ip.netkitty.dev/ip
 
 ## Лицензия
 
-MIT с условием [Commons Clause](https://commonsclause.com/): можно свободно пользоваться, менять и распространять, продавать нельзя. Текст в [LICENSE](LICENSE).
+MIT, текст в [LICENSE](LICENSE).
