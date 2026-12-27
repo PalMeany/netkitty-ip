@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>есть ли у меня IPv6?</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1115;color:#e8e8ea;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.c{max-width:520px;width:100%;padding:28px}
+h1{font-size:22px;margin:0 0 20px;font-weight:600}
+.big{font-size:44px;font-weight:700;margin:6px 0 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;background:#181b22;border-radius:10px;margin:8px 0}
+.k{color:#9aa0ab}.v{font-family:ui-monospace,Menlo,monospace;word-break:break-all;text-align:right}
+.ok{color:#4ade80}.no{color:#f87171}.wait{color:#9aa0ab}
+p.n{color:#9aa0ab;font-size:14px;margin-top:18px}
+</style></head><body><div class="c">
+<h1>есть ли у тебя IPv6?</h1>
+<div class="big wait" id="verdict">проверяю…</div>
+<div class="row"><span class="k">IPv4</span><span class="v wait" id="v4">…</span></div>
+<div class="row"><span class="k">IPv6</span><span class="v wait" id="v6">…</span></div>
+<div class="row"><span class="k">сайт открылся по</span><span class="v wait" id="pref">…</span></div>
+<p class="n" id="note"></p>
+</div><script>
+function get(u){const c=new AbortController();setTimeout(()=>c.abort(),6000);
+ return fetch(u+'?'+Date.now(),{signal:c.signal,cache:'no-store'}).then(r=>r.text()).then(t=>t.trim()).catch(()=>null)}
+function set(id,t,cls){const e=document.getElementById(id);e.textContent=t;e.className='v '+cls}
+Promise.all([get('https://v4.ip.netkitty.dev/ip'),get('https://v6.ip.netkitty.dev/ip'),get('/ip')]).then(([a,b,m])=>{
+ set('v4',a||'нет',a?'ok':'no');set('v6',b||'нет',b?'ok':'no');
+ set('pref',m?(m.includes(':')?'IPv6':'IPv4'):'?',m?'ok':'wait');
+ const v=document.getElementById('verdict');
+ if(b){v.textContent='да, IPv6 есть';v.className='big ok'}else{v.textContent='IPv6 нет';v.className='big no';
+  document.getElementById('note').textContent='провайдер не выдаёт IPv6, или он выключен в роутере / на устройстве. VPN тоже может его скрывать.'}
+});
+</script></body></html>
